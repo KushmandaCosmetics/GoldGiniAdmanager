@@ -23,7 +23,7 @@ export async function middleware(req: NextRequest) {
     if (req.method === 'OPTIONS') {
       const preflightHeaders: Record<string, string> = {
         'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-seller-id',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-session-id, x-seller-id',
       };
       if (origin) {
         preflightHeaders['Access-Control-Allow-Origin'] = origin;
@@ -45,7 +45,7 @@ export async function middleware(req: NextRequest) {
         response.headers.set('Access-Control-Allow-Origin', '*');
       }
       response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-      response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-seller-id');
+      response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-session-id, x-seller-id');
     }
     return response;
   };
